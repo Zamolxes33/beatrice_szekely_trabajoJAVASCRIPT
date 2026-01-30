@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bufete Delira & Asociados - Presupuesto</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/presupuesto.css">
+    <style>
+        .error {
+            color: #d32f2f;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: block;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #C9A96E;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(201,169,110,0.2);
+        }
+        #total {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #C9A96E;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Bufete Delira & Asociados</div>
+            <ul class="menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="presupuesto.html" class="active">Presupuesto</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="form-section">
+            <div class="container">
+                <h1>Solicita tu presupuesto orientativo</h1>
+                <p>Completa el formulario y obtén un importe aproximado sin compromiso.</p>
+
+                <form id="presupuesto-form">
+                    <fieldset>
+                        <legend>Datos de contacto</legend>
+                        <div class="form-group">
+                            <label for="nombre">Nombre *</label>
+                            <input type="text" id="nombre" maxlength="15" required placeholder="Ej: Juan">
+                            <span class="error" id="error-nombre"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="apellidos">Apellidos *</label>
+                            <input type="text" id="apellidos" maxlength="40" required placeholder="Ej: García Pérez">
+                            <span class="error" id="error-apellidos"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="telefono">Teléfono *</label>
+                            <input type="tel" id="telefono" maxlength="9" pattern="\d{9}" required placeholder="Ej: 612345678">
+                            <span class="error" id="error-telefono"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" required placeholder="ejemplo@dominio.com">
+                            <span class="error" id="error-email"></span>
+                        </div>
+                    </fieldset>
+
+                    <fieldset>
+                        <legend>Detalles del servicio</legend>
+                        <div class="form-group">
+                            <label for="producto">Tipo de servicio *</label>
+                            <select id="producto" required>
+                                <option value="">Selecciona...</option>
+                                <option value="familiar">Derecho Familiar - 800 €</option>
+                                <option value="laboral">Derecho Laboral - 900 €</option>
+                                <option value="herencias">Herencias y Sucesiones - 600 €</option>
+                                <option value="civil">Derecho Civil / Reclamaciones - 1200 €</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="plazo">Plazo estimado (meses)</label>
+                            <input type="number" id="plazo" min="1" max="24" value="1" required>
+                            <small>Más meses = descuento (5% por mes adicional, máx. 25%)</small>
+                        </div>
+
+                        <div class="form-group extras">
+                            <label>Extras (opcionales):</label>
+                            <label><input type="checkbox" name="extras" value="200"> Urgencia / Tramitación preferente (+200 €)</label>
+                            <label><input type="checkbox" name="extras" value="400"> Peritaje / Informe experto (+400 €)</label>
+                            <label><input type="checkbox" name="extras" value="500"> Representación en juicio (+500 €)</label>
+                            <label><input type="checkbox" name="extras" value="300"> Asesoramiento continuado 3 meses (+300 €)</label>
+                        </div>
+
+                        <div id="total-section">
+                            <h3>Presupuesto estimado:</h3>
+                            <div id="total">0.00 €</div>
+                        </div>
+
+                        <div class="form-group privacidad">
+                            <label>
+                                <input type="checkbox" id="privacidad" required>
+                                Acepto la <a href="#">política de privacidad y cookies</a> *
+                            </label>
+                        </div>
+
+                        <div class="botones">
+                            <button type="button" id="reset-btn">Borrar todo</button>
+                            <button type="submit" id="enviar-btn" disabled>Enviar solicitud</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <div class="footer-content">
+            <p>Bufete Delira & Asociados © 2026 | C/ Principal 45, El Ejido, Almería</p>
+            <div class="redes">
+                <a href="https://facebook.com/BufeteDeliraAsociados" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/facebook-icon.webp" alt="Síguenos en Facebook" width="48" height="48" loading="lazy">
+                </a>
+                <a href="https://linkedin.com/company/bufete-delira-asociados" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/linkedIn.png" alt="Síguenos en LinkedIn" width="48" height="48" loading="lazy">
+                </a>
+                <a href="https://instagram.com/bufetedelira" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/instagram-icon.webp" alt="Síguenos en Instagram" width="48" height="48" loading="lazy">
+                </a>
+            </div>
+            <p>Aviso legal | <a href="#">Política de privacidad</a> | <a href="#">Cookies</a></p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js" defer></script>
+    <script src="../js/presupuesto.js" defer></script>
+</body>
+</html>

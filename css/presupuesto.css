@@ -1,0 +1,265 @@
+/* === Presupuesto.css - Adaptado y mejorado === */
+
+/* Hero (título superior) */
+.presupuesto-hero {
+    background: #001F3F;
+    color: white;
+    text-align: center;
+    padding: 7rem 2rem 5rem;
+}
+
+.presupuesto-hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.presupuesto-hero p {
+    font-size: 1.35rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Contenedor principal del formulario */
+.form-section {
+    padding: 5rem 2rem;
+    background: #f8f9fa;
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+    background: white;
+    padding: 3.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+}
+
+/* Fieldsets y legend */
+fieldset {
+    border: none;
+    margin-bottom: 3.5rem;
+}
+
+legend {
+    font-size: 1.9rem;
+    color: #001F3F;
+    margin-bottom: 1.8rem;
+    border-bottom: 3px solid #C9A96E;
+    padding-bottom: 0.6rem;
+    display: inline-block;
+}
+
+/* Grupos de formulario */
+.form-group {
+    margin-bottom: 2rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-weight: 600;
+    color: #001F3F;
+    font-size: 1.05rem;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 1.1rem;
+    border: 1px solid #d1d5db;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #C9A96E;
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(201,169,110,0.15);
+}
+
+/* Errores */
+.error {
+    color: #d32f2f;
+    font-size: 0.95rem;
+    margin-top: 0.4rem;
+    display: block;
+    font-weight: 500;
+}
+
+/* Extras */
+.extras label {
+    display: flex;
+    align-items: center;
+    margin: 1rem 0;
+    cursor: pointer;
+    font-size: 1.05rem;
+}
+
+.extras input[type="checkbox"] {
+    margin-right: 0.8rem;
+    width: 20px;
+    height: 20px;
+}
+
+/* Sección total */
+#total-section {
+    margin: 3rem 0;
+    padding: 2.5rem;
+    background: #001F3F;
+    color: white;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+#total-section h3 {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+#total {
+    font-size: 3.5rem;
+    font-weight: bold;
+    color: #C9A96E;
+}
+
+/* Botones */
+.botones {
+    display: flex;
+    gap: 1.8rem;
+    justify-content: center;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 1.1rem 2.8rem;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#reset-btn {
+    background: #6c757d;
+    color: white;
+}
+
+#reset-btn:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+}
+
+#enviar-btn {
+    background: #C9A96E;
+    color: #001F3F;
+}
+
+#enviar-btn:hover:not(:disabled) {
+    background: #d4b678;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(201,169,110,0.3);
+}
+
+#enviar-btn:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Navbar (consistente con todo el sitio) */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: #001F3F;
+    padding: 1.2rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+}
+
+.logo {
+    color: #C9A96E;
+    font-size: 1.8rem;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    list-style: none;
+    gap: 2.8rem;
+    margin: 0;
+    padding: 0;
+}
+
+.menu li a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.15rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.menu li a:hover,
+.menu li a.active {
+    color: #C9A96E;
+    background: rgba(201,169,110,0.12);
+}
+
+/* Redes sociales en footer (consistente) */
+.redes {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+    margin: 1.5rem 0;
+}
+
+.redes a {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    transition: all 0.3s ease;
+}
+
+.redes a:hover {
+    background: rgba(201,169,110,0.2);
+    transform: scale(1.1);
+}
+
+.redes img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .container { padding: 2.5rem 1.5rem; }
+    .botones { flex-direction: column; gap: 1rem; }
+    .navbar { padding: 1rem; }
+    .menu { gap: 1.5rem; flex-wrap: wrap; justify-content: center; }
+    .presupuesto-hero { padding: 5rem 1.5rem 3rem; }
+    .presupuesto-hero h1 { font-size: 2.4rem; }
+}
+
+@media (max-width: 480px) {
+    legend { font-size: 1.6rem; }
+    .form-group { margin-bottom: 1.5rem; }
+}

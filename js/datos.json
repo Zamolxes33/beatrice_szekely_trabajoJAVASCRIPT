@@ -1,0 +1,14 @@
+[
+    {
+        "titulo": "Nueva Reforma Laboral 2026",
+        "fecha": "20 de Enero, 2026",
+        "resumen": "Analizamos cómo afectan los nuevos cambios en la contratación a las empresas de Almería.",
+        "imagen": "images/noticia1.jpg"
+    },
+    {
+        "titulo": "Éxito en Mediación Familiar",
+        "fecha": "15 de Enero, 2026",
+        "resumen": "Nuestro bufete logra un acuerdo histórico en custodia compartida sin necesidad de juicio.",
+        "imagen": "images/noticia2.jpg"
+    }
+]

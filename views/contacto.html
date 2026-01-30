@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bufete Delira & Asociados - Contacto</title>
+    
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/contacto.css">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    
+    <!-- Leaflet Routing Machine CSS (para rutas) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.css" />
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <nav class="navbar">
+            <div class="logo">Bufete Delira & Asociados</div>
+            <ul class="menu">
+                <li><a href="../index.html">Inicio</a></li>
+                <li><a href="galeria.html">Galería</a></li>
+                <li><a href="presupuesto.html">Presupuesto</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="contacto-hero">
+            <div class="container">
+                <h1>Contacto</h1>
+                <p>Estamos aquí para ayudarte. Ponte en contacto con nosotros.</p>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="contacto-info">
+            <div class="container">
+                <div class="info-grid">
+                    <div class="info-item">
+                        <h3>Dirección</h3>
+                        <p>C/ Principal 45<br>04700 El Ejido, Almería</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Teléfono</h3>
+                        <p>+34 950 123 456</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Correo electrónico</h3>
+                        <p>info@bufetedelira.es</p>
+                    </div>
+                    <div class="info-item">
+                        <h3>Horario</h3>
+                        <p>Lunes a Viernes: 9:00 - 14:00 / 16:00 - 20:00</p>
+                    </div>
+                </div>
+
+                <!-- Formulario -->
+                <div class="form-contacto">
+                    <h2>Envíanos un mensaje</h2>
+                    <form id="contacto-form">
+                        <div class="form-group">
+                            <label for="nombre">Nombre *</label>
+                            <input type="text" id="nombre" required placeholder="Ej: Juan">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Correo electrónico *</label>
+                            <input type="email" id="email" required placeholder="ejemplo@dominio.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="mensaje">Mensaje *</label>
+                            <textarea id="mensaje" rows="6" required placeholder="Cuéntanos cómo podemos ayudarte..."></textarea>
+                        </div>
+                        <button type="submit">Enviar mensaje</button>
+                    </form>
+                </div>
+
+                <!-- Mapa con ruta dinámica -->
+                <div class="mapa-container">
+                    <h2>Nuestra ubicación</h2>
+                    <div id="mapa"></div>
+                    <p id="mensaje-ubicacion" style="text-align:center; margin-top:1rem; color:#555; font-style:italic;">
+                        Solicitando tu ubicación para calcular la ruta...
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <p>Bufete Delira & Asociados © 2026 | C/ Principal 45, El Ejido, Almería</p>
+            <div class="redes">
+                <a href="https://www.facebook.com/BufeteDeliraAsociados" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/facebook-icon.webp" alt="Síguenos en Facebook" width="40" height="40">
+                </a>
+                <a href="https://www.linkedin.com/company/bufete-delira-asociados" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/linkedIn.png" alt="Síguenos en LinkedIn" width="40" height="40">
+                </a>
+                <a href="https://www.instagram.com/bufetedelira" target="_blank" rel="noopener noreferrer">
+                    <img src="../images/instagram-icon.webp" alt="Síguenos en Instagram" width="40" height="40">
+                </a>
+            </div>
+            <p>Aviso legal | <a href="#">Política de privacidad</a> | <a href="#">Cookies</a></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet-routing-machine@latest/dist/leaflet-routing-machine.js"></script>
+
+    <script>
+        // Coordenadas del bufete (C/ Principal 45, El Ejido)
+        const bufeteCoords = [36.7621, -2.8142];
+
+        // Inicializa mapa
+        const mapa = L.map('mapa').setView(bufeteCoords, 13);
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        }).addTo(mapa);
+
+        // Marcador del bufete
+        L.marker(bufeteCoords).addTo(mapa)
+            .bindPopup('Bufete Delira & Asociados<br>C/ Principal 45, El Ejido')
+            .openPopup();
+
+        // Función para dibujar ruta
+        function dibujarRuta(lat, lng) {
+            const usuario = L.latLng(lat, lng);
+            const bufete = L.latLng(bufeteCoords[0], bufeteCoords[1]);
+
+            L.Routing.control({
+                waypoints: [usuario, bufete],
+                routeWhileDragging: true,
+                show: false, // Sin panel lateral
+                lineOptions: {
+                    styles: [{ color: '#C9A96E', opacity: 0.8, weight: 6 }]
+                },
+                createMarker: function(i) {
+                    if (i === 0) {
+                        return L.marker(usuario).bindPopup('Tu ubicación actual');
+                    }
+                    return null;
+                }
+            }).addTo(mapa);
+
+            // Centra el mapa en la ruta
+            mapa.fitBounds([usuario, bufete]);
+
+            document.getElementById('mensaje-ubicacion').textContent = 
+                '¡Ruta calculada desde tu ubicación actual!';
+        }
+
+        // Pide geolocalización
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    dibujarRuta(position.coords.latitude, position.coords.longitude);
+                },
+                (error) => {
+                    let msg = 'No se pudo obtener tu ubicación.';
+                    if (error.code === error.PERMISSION_DENIED) {
+                        msg += ' Has denegado el permiso de ubicación.';
+                    }
+                    document.getElementById('mensaje-ubicacion').textContent = msg;
+                    // Centra solo en bufete si no hay permiso
+                    mapa.setView(bufeteCoords, 15);
+                }
+            );
+        } else {
+            document.getElementById('mensaje-ubicacion').textContent = 
+                'Tu navegador no soporta geolocalización.';
+            mapa.setView(bufeteCoords, 15);
+        }
+
+        // Formulario simulado
+        document.getElementById('contacto-form').addEventListener('submit', e => {
+            e.preventDefault();
+            alert('¡Mensaje enviado! Te contactaremos pronto.');
+            e.target.reset();
+        });
+    </script>
+</body>
+</html>
